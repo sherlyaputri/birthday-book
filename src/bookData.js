@@ -168,9 +168,14 @@ export const DEFAULT_BOOK_DATA = {
       claimed: false,
     },
   ],
+  candleWishes: [
+    'Semoga langkahmu selalu dimudahkan dan hatimu selalu tenang.',
+    'Semoga sehat selalu, rezeki lapang, dan semua doa baikmu terjawab.',
+    'Semoga di usia baru ini kamu selalu dikelilingi hal-hal yang bikin bahagia.',
+  ],
   secretTitle: 'A Note for the Days Ahead',
   secretMessage:
-    'Kalau suatu hari kamu lagi capek dan ngerasa semuanya berat, buka lagi halaman ini dan ingat satu hal: kamu nggak harus selalu kuat sendirian. Ada orang yang sangat bersyukur kamu lahir ke dunia ini, tepat seperti dirimu hari ini. Happy birthday, champ.',
+    'Kalau suatu hari kamu lagi capek dan ngerasa semuanya berat, buka lagi halaman ini dan ingat satu hal: kamu nggak harus selalu kuat sendirian. Ada orang yang sangat bersyukur kamu lahir ke dunia ini, tepat seperti dirimu hari ini. Happy birthday, sayang.',
 };
 
 const STORAGE_KEY = 'nocturne_birthday_book_v1';
@@ -188,6 +193,9 @@ export function loadBookData() {
       ...DEFAULT_BOOK_DATA,
       ...parsed,
       soundtrackTitle: migratedTitle || DEFAULT_BOOK_DATA.soundtrackTitle,
+      candleWishes: parsed.candleWishes?.length
+        ? parsed.candleWishes
+        : DEFAULT_BOOK_DATA.candleWishes,
       milestones: parsed.milestones?.length ? parsed.milestones : DEFAULT_BOOK_DATA.milestones,
       photos: parsed.photos?.length ? parsed.photos : DEFAULT_BOOK_DATA.photos,
       traits: parsed.traits?.length ? parsed.traits : DEFAULT_BOOK_DATA.traits,

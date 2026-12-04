@@ -81,6 +81,7 @@ export function App() {
   const [mobilePage, setMobilePage] = useState(0);
   const [turningSheet, setTurningSheet] = useState(null);
   const [candleOut, setCandleOut] = useState(false);
+  const [ritualResetId, setRitualResetId] = useState(0);
   const [epilogueUnlocked, setEpilogueUnlocked] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -255,6 +256,7 @@ export function App() {
   const handleRelight = useCallback(() => {
     setCandleOut(false);
     setEpilogueUnlocked(false);
+    setRitualResetId((id) => id + 1);
   }, []);
 
   useEffect(() => {
@@ -369,9 +371,10 @@ export function App() {
       ),
       back: (
         <CandleRitualLeft
-          key={candleOut ? 'candle-out' : 'candle-lit'}
+          key={`candle-${ritualResetId}`}
           age={bookData.age}
           candleOut={candleOut}
+          wishes={bookData.candleWishes}
           onBlowOut={handleBlowOut}
         />
       ),
@@ -446,9 +449,10 @@ export function App() {
       case 7:
         return (
           <CandleRitualLeft
-            key={candleOut ? 'candle-out' : 'candle-lit'}
+            key={`candle-${ritualResetId}`}
             age={bookData.age}
             candleOut={candleOut}
+            wishes={bookData.candleWishes}
             onBlowOut={handleBlowOut}
           />
         );

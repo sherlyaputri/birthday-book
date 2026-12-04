@@ -15,6 +15,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { FilmArtwork } from './FilmArtwork';
+import { soundEngine } from '../utils/soundEngine';
 
 export function CoverFront({ data, theme, onOpenBook }) {
   const cardRef = useRef(null);
@@ -413,23 +414,64 @@ export function VouchersRight({ data, onClaimVoucher }) {
   );
 }
 
-export function CandleRitualLeft({ age, candleOut, onBlowOut }) {
+const DEFAULT_WISHES = [
+  'Semoga langkahmu selalu dimudahkan dan hatimu selalu tenang.',
+  'Semoga sehat selalu, rezeki lapang, dan semua doa baikmu terjawab.',
+  'Semoga di usia baru ini kamu selalu dikelilingi hal-hal yang bikin bahagia.',
+];
+
+export function CandleRitualLeft({ age, candleOut, wishes, onBlowOut }) {
   const [progress, setProgress] = useState(0);
+  const [floatingWishes, setFloatingWishes] = useState([]);
   const holdingRef = useRef(false);
   const rafRef = useRef(null);
   const startTimeRef = useRef(0);
   const baseProgressRef = useRef(0);
   const blownRef = useRef(false);
+  const shownStepsRef = useRef(new Set());
+  const wishTimersRef = useRef([]);
 
-  const HOLD_DURATION = 800;
+  const wishList = wishes?.length ? wishes : DEFAULT_WISHES;
+  const HOLD_DURATION = 950;
+
+  const spawnWish = (stepIdx) => {
+    if (shownStepsRef.current.has(stepIdx)) return;
+    shownStepsRef.current.add(stepIdx);
+    const text = wishList[stepIdx % wishList.length];
+    const id = `${Date.now()}-${stepIdx}-${Math.random()}`;
+    setFloatingWishes((prev) => [...prev, { id, text, stepIdx }]);
+    if (stepIdx < 2) {
+      soundEngine.playWishSpark(stepIdx);
+    }
+    const timer = window.setTimeout(() => {
+      setFloatingWishes((prev) => prev.filter((item) => item.id !== id));
+    }, 3600);
+    wishTimersRef.current.push(timer);
+  };
 
   const completeBlow = () => {
     if (blownRef.current) return;
     blownRef.current = true;
     holdingRef.current = false;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    spawnWish(2);
     setProgress(100);
     onBlowOut();
+  };
+
+  const advanceTap = () => {
+    if (candleOut || blownRef.current) return;
+    const next = Math.min(100, baseProgressRef.current + 36);
+    baseProgressRef.current = next;
+    setProgress(next);
+
+    if (next >= 100) {
+      completeBlow();
+    } else if (next >= 70) {
+      spawnWish(1);
+    } else {
+      spawnWish(0);
+    }
   };
 
   const stopHold = (e) => {
@@ -442,13 +484,7 @@ export function CandleRitualLeft({ age, candleOut, onBlowOut }) {
 
     const elapsed = performance.now() - startTimeRef.current;
     if (elapsed < 240) {
-      // Quick tap: add a gust of breath so tapping 3x also blows it out
-      const next = Math.min(100, baseProgressRef.current + 38);
-      baseProgressRef.current = next;
-      setProgress(next);
-      if (next >= 100) {
-        completeBlow();
-      }
+      advanceTap();
     } else {
       baseProgressRef.current = 0;
       setProgress(0);
@@ -474,6 +510,10 @@ export function CandleRitualLeft({ age, candleOut, onBlowOut }) {
       const added = ((now - startTimeRef.current) / HOLD_DURATION) * 100;
       const pct = Math.min(100, startPct + added);
       setProgress(pct);
+
+      if (pct >= 10) spawnWish(0);
+      if (pct >= 50) spawnWish(1);
+
       if (pct >= 100) {
         completeBlow();
       } else {
@@ -489,8 +529,10 @@ export function CandleRitualLeft({ age, candleOut, onBlowOut }) {
   };
 
   useEffect(() => {
+    const timers = wishTimersRef.current;
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      timers.forEach((t) => window.clearTimeout(t));
     };
   }, []);
 
@@ -514,11 +556,7 @@ export function CandleRitualLeft({ age, candleOut, onBlowOut }) {
           className={`candle-vessel ${progress > 0 && !candleOut ? 'flicker-hard' : ''}`}
           onClick={(e) => {
             e.stopPropagation();
-            if (candleOut) return;
-            const next = Math.min(100, baseProgressRef.current + 38);
-            baseProgressRef.current = next;
-            setProgress(next);
-            if (next >= 100) completeBlow();
+            advanceTap();
           }}
           role="button"
           tabIndex={0}
@@ -527,10 +565,21 @@ export function CandleRitualLeft({ age, candleOut, onBlowOut }) {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               e.stopPropagation();
-              if (!candleOut) completeBlow();
+              advanceTap();
             }
           }}
         >
+          <div className="floating-wishes-layer" aria-live="polite">
+            {floatingWishes.map((w) => (
+              <div
+                key={w.id}
+                className={`floating-wish-bubble step-${w.stepIdx % 3}`}
+              >
+                <span className="wish-spark">✦</span>
+                <span>{w.text}</span>
+              </div>
+            ))}
+          </div>
           {!candleOut ? (
             <div className="flame-wrap">
               <div className="flame-halo" />

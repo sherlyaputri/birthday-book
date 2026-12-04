@@ -313,6 +313,23 @@ export function CustomizeDrawer({
                 }
               />
 
+              <label className="field-label">
+                Doa Tiup Lilin (muncul melayang tiap klik 1–3)
+              </label>
+              {(data.candleWishes || ['', '', '']).map((wish, idx) => (
+                <input
+                  key={idx}
+                  className="studio-input"
+                  placeholder={`Doa ke-${idx + 1}`}
+                  value={wish}
+                  onChange={(e) => {
+                    const next = [...(data.candleWishes || ['', '', ''])];
+                    next[idx] = e.target.value;
+                    updateField('candleWishes', next);
+                  }}
+                />
+              ))}
+
               <label className="field-label">Secret Epilogue Title</label>
               <input
                 className="studio-input"

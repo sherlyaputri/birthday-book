@@ -154,6 +154,26 @@ class SoundEngine {
     osc.stop(now + 0.13);
   }
 
+  playWishSpark(step = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const freqs = [587.33, 659.25, 783.99];
+    const freq = freqs[step % freqs.length];
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.08, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+    osc.start(now);
+    osc.stop(now + 1.0);
+  }
+
   playCandleWish() {
     const ctx = this.ensureContext();
     if (!ctx) return;
