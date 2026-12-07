@@ -93,7 +93,7 @@ export const DEFAULT_BOOK_DATA = {
       date: 'NIGHT DRIVE · 23:40',
       caption: 'Obrolan paling jujur selalu lahir di jalanan yang sepi dan lampu kota.',
       presetArt: 'night-drive',
-      imageUrl: '',
+      imageUrl: './photos/mobil.JPG',
     },
     {
       id: 'frame-2',
@@ -101,7 +101,7 @@ export const DEFAULT_BOOK_DATA = {
       date: 'MORNING BREW · 07:15',
       caption: 'Kopi hitam, kepala dingin, dan rencana besar yang mulai disusun satu per satu.',
       presetArt: 'coffee',
-      imageUrl: '',
+      imageUrl: './photos/minum.JPG',
     },
     {
       id: 'frame-3',
@@ -109,7 +109,7 @@ export const DEFAULT_BOOK_DATA = {
       date: 'GOLDEN HOUR · 17:50',
       caption: 'Momen saat semua terasa pas—nggak perlu banyak kata, cukup dinikmati.',
       presetArt: 'horizon',
-      imageUrl: '',
+      imageUrl: './photos/berdua.JPG',
     },
     {
       id: 'frame-4',
@@ -117,7 +117,7 @@ export const DEFAULT_BOOK_DATA = {
       date: 'HIGHLANDS · 05:30',
       caption: 'Udara dingin, langkah pelan, dan pandangan luas ke depan.',
       presetArt: 'summit',
-      imageUrl: '',
+      imageUrl: './photos/jagoan.JPG',
     },
   ],
   traits: [
