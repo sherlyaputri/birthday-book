@@ -90,34 +90,34 @@ export const DEFAULT_BOOK_DATA = {
     {
       id: 'frame-1',
       filmCode: 'PORTRA 400 // 01A',
-      date: 'NIGHT DRIVE · 23:40',
-      caption: 'Obrolan paling jujur selalu lahir di jalanan yang sepi dan lampu kota.',
+      date: 'URBAN FOREST · DAY OUT',
+      caption: 'Dari balik dashboard mobil, selalu ada rute baru dan cerita seru tiap kali jalan bareng.',
       presetArt: 'night-drive',
       imageUrl: './photos/mobil.JPG',
     },
     {
       id: 'frame-2',
       filmCode: 'TRI-X 400 // 08B',
-      date: 'MORNING BREW · 07:15',
-      caption: 'Kopi hitam, kepala dingin, dan rencana besar yang mulai disusun satu per satu.',
+      date: 'LOUNGE · CHILL SPOT',
+      caption: 'Minuman udah habis, camilan tinggal sisa, tapi obrolan kita tetap nggak ada habisnya.',
       presetArt: 'coffee',
       imageUrl: './photos/minum.JPG',
     },
     {
       id: 'frame-3',
       filmCode: 'CINESTILL // 14C',
-      date: 'GOLDEN HOUR · 17:50',
-      caption: 'Momen saat semua terasa pas—nggak perlu banyak kata, cukup dinikmati.',
+      date: 'BEHIND THE WHEEL',
+      caption: 'Driver paling sabar dan paling bisa diandalkan—terima kasih selalu bikin perjalanan terasa aman.',
       presetArt: 'horizon',
       imageUrl: './photos/berdua.JPG',
     },
     {
       id: 'frame-4',
       filmCode: 'HP5 PLUS // 24A',
-      date: 'HIGHLANDS · 05:30',
-      caption: 'Udara dingin, langkah pelan, dan pandangan luas ke depan.',
+      date: 'GAME BOY · MIRROR',
+      caption: 'Player 1 & Player 2. Nggak perlu banyak gaya, cukup tawa dan momen sederhana kayak gini.',
       presetArt: 'summit',
-      imageUrl: './photos/jagoan.JPG',
+      imageUrl: './photos/jagoan.jpg',
     },
   ],
   traits: [
@@ -178,7 +178,7 @@ export const DEFAULT_BOOK_DATA = {
     'Kalau suatu hari kamu lagi capek dan ngerasa semuanya berat, buka lagi halaman ini dan ingat satu hal: kamu nggak harus selalu kuat sendirian. Ada orang yang sangat bersyukur kamu lahir ke dunia ini, tepat seperti dirimu hari ini. Happy birthday, sayang.',
 };
 
-const STORAGE_KEY = 'nocturne_birthday_book_v1';
+const STORAGE_KEY = 'nocturne_birthday_book_v2';
 
 export function loadBookData() {
   try {
