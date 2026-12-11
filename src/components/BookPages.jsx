@@ -272,7 +272,7 @@ export function GalleryRight({ data, onSelectPhoto }) {
         <span className="chapter-numeral">III.</span>
         <div>
           <h2 className="chapter-title">Captured Frames</h2>
-          <p className="chapter-sub">Tap any frame to inspect in darkroom view</p>
+          <p className="chapter-sub">Ketuk foto mana saja untuk melihatnya lebih dekat</p>
         </div>
       </div>
 
@@ -328,7 +328,7 @@ export function TraitsLeft({ data }) {
         <span className="chapter-numeral">IV.</span>
         <div>
           <h2 className="chapter-title">Anatomy of Respect</h2>
-          <p className="chapter-sub">Tap each dossier card to reveal</p>
+          <p className="chapter-sub">Ketuk setiap kartu untuk membuka isinya</p>
         </div>
       </div>
 
@@ -348,7 +348,7 @@ export function TraitsLeft({ data }) {
               </div>
               <h3 className="trait-title">{trait.title}</h3>
               <p className={`trait-note ${isOpen ? 'visible' : ''}`}>
-                {isOpen ? trait.note : 'Tap to unseal note...'}
+                {isOpen ? trait.note : 'Ketuk untuk membuka catatan...'}
               </p>
             </button>
           );
@@ -370,7 +370,7 @@ export function VouchersRight({ data, onClaimVoucher }) {
         <span className="chapter-numeral">V.</span>
         <div>
           <h2 className="chapter-title">Birthday Passes</h2>
-          <p className="chapter-sub">Official redeemable privileges · Claim anytime</p>
+          <p className="chapter-sub">Voucher spesial yang bisa ditukarkan · Klaim kapan saja</p>
         </div>
       </div>
 
