@@ -82,7 +82,7 @@ export const DEFAULT_BOOK_DATA = {
     },
     {
       year: 'CHAPTER 03 · TODAY',
-      title: 'Entering Year 24',
+      title: 'Entering Year 26',
       detail: 'Versi terbaikmu bukan soal sempurna, tapi soal kamu yang nggak pernah berhenti bertumbuh dan tetap rendah hati.',
     },
   ],
