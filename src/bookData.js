@@ -147,7 +147,7 @@ export const DEFAULT_BOOK_DATA = {
       id: 'pass-1',
       serial: 'PASS NO. 001',
       title: 'DINNER ON ME',
-      desc: 'Bebas pilih restoran, steak, atau street food favoritmu. No budget debate tonight.',
+      desc: 'Kamu yang pilih tempat makannya: restoran, steak, atau street food favoritmu.',
       valid: 'VALID ANYTIME · 1X USE',
       claimed: false,
     },
@@ -155,7 +155,7 @@ export const DEFAULT_BOOK_DATA = {
       id: 'pass-2',
       serial: 'PASS NO. 002',
       title: 'LATE NIGHT ESCAPE',
-      desc: 'Road trip mendadak, kopi tengah malam, atau nonton film pilihanmu tanpa protes.',
+      desc: 'Kamu yang pilih: road trip dadakan, kopi tengah malam, atau nonton film favoritmu.',
       valid: 'VALID ANYTIME · 1X USE',
       claimed: false,
     },
@@ -178,7 +178,7 @@ export const DEFAULT_BOOK_DATA = {
     'Kalau suatu hari kamu lagi capek dan ngerasa semuanya berat, buka lagi halaman ini dan ingat satu hal: kamu nggak harus selalu kuat sendirian. Ada orang yang sangat bersyukur kamu lahir ke dunia ini, tepat seperti dirimu hari ini. Happy birthday, sayang.',
 };
 
-const STORAGE_KEY = 'nocturne_birthday_book_v2';
+const STORAGE_KEY = 'nocturne_birthday_book_v3';
 
 export function loadBookData() {
   try {
